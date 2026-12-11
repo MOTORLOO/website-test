@@ -1,5 +1,9 @@
-// ticker: duplicate track for a seamless loop
-(function(){const t=document.getElementById('track');t.innerHTML+=t.innerHTML;})();
+// ticker: repeat the words until each half of the track is at least as wide as the screen, then the -50% loop
+// never shows a gap on wide monitors. The duration grows with the copies so the speed stays 28s per copy.
+(function(){const t=document.getElementById('track'),base=t.innerHTML;let n=0;
+  function fill(){const w=n?t.scrollWidth/(2*n):t.scrollWidth,k=Math.max(1,Math.ceil(Math.max(screen.width,innerWidth)/w));
+    if(k!==n){n=k;t.innerHTML=base.repeat(2*n);t.style.animationDuration=28*n+'s';}}
+  fill();document.fonts.ready.then(fill);addEventListener('resize',fill);})();
 // fit masthead to width
 function fitMast(){const m=document.getElementById('mast');m.style.fontSize='100px';m.style.right='auto';const w=m.getBoundingClientRect().width;m.style.right='';m.style.fontSize=Math.min(330,100*innerWidth*0.94/w)+'px';m.classList.add('fit')}
 document.fonts.ready.then(fitMast);addEventListener('resize',fitMast);setTimeout(fitMast,1500);

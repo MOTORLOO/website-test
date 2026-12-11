@@ -8,6 +8,7 @@ let renderer;
 try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
 catch(e){ document.body.classList.add('no3d'); throw e; }
 window.__3dok = true;
+document.body.classList.remove('no3d');   // three.js may arrive after main.js's 4s fallback kicked in: swap the flat logo back out
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
