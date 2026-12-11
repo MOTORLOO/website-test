@@ -196,15 +196,3 @@ details p{margin:0 0 22px;color:#333;max-width:60ch}
 footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px))}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .made{font-size:13px;color:var(--mute)}
-
-/* desktop-only: preview the site in a phone frame */
-.viewswitch{display:flex;border:1px solid #444;margin-right:6px}
-.viewswitch button{padding:7px 11px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);min-height:34px}
-.viewswitch button[aria-pressed="true"]{background:#fff;color:#000}
-@media (max-width:900px),(pointer:coarse){.viewswitch{display:none}}
-.preview-mode .viewswitch{display:none}
-.phonebox{position:fixed;inset:0;z-index:45;padding-top:64px;display:none;align-items:center;justify-content:center;background:rgba(10,10,10,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.phonebox.open{display:flex}
-.phone{width:414px;height:868px;padding:12px;border-radius:52px;background:#1a1a1a;border:1px solid #3a3a3a;box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:center;flex-shrink:0}
-.phone iframe{width:390px;height:844px;border:0;border-radius:40px;background:#000;display:block}
-.phonebox .hint{position:absolute;left:24px;bottom:24px;max-width:260px}
