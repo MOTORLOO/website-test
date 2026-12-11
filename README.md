@@ -23,7 +23,7 @@ index.html            all the page's content and copy
 css/styles.css        all styling
 js/main.js            ticker, masthead sizing, scroll-reveal animations, 3D fallback timer
 js/hero3d.js          the spinning chrome logo (three.js)
-assets/               logo, favicon and the four photos
+assets/               logo, round favicon, iOS home-screen icon and the four photos
 docs/                 the original handover spec (MOTORLOO-website-spec.md)
 ```
 
@@ -60,7 +60,7 @@ All the text is in `index.html`. Search for these to find each part:
 - **Reduced motion now stops everything.** The spec promised this, but the scroll-cue drip and the fallback-logo flip still animated.
 - **No more double logo on slow connections.** If three.js took more than 4 seconds to load, the flat fallback logo and the chrome logo both showed. The chrome logo now replaces the fallback when it arrives.
 - **No blank gap in the ticker on wide screens.** The words were repeated only once (about 1,400px), which left an empty strip at the end of each loop on any screen wider than that. They now repeat to fill the screen, at the same speed.
-- **Added** a favicon (the logo on white, so it shows on dark browser tabs), a meta description and link-preview (Open Graph) tags.
+- **Added** a round favicon (the logo in a white circle, like the header, so it shows on dark browser tabs), a square iOS home-screen icon (`assets/apple-touch-icon.png`; iOS rounds the corners itself), a meta description and link-preview (Open Graph) tags.
 - **Faster loading:** the minified three.js build (same code, about a third smaller), preconnects to the font and three.js servers, and lazy-loaded photos.
 
 Known behaviour that follows the original design: on phones narrower than 390px (such as the iPhone SE), the notice pill wraps to 3 lines instead of 2. On touch devices the photos stay black and white, because there's no hover.
