@@ -40,9 +40,11 @@ const pivot = new THREE.Group(); pivot.add(logo); scene.add(pivot);
 
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize); resize();
+// scales the spec's logo size: 80% on desktop, full size in the phone layout. Keep in step with MAST_SIZE in main.js
+const LOGO_SIZE = () => innerWidth<820 ? 1 : 0.8;
 function fitScale(){
   const visH=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*camera.position.length(), visW=visH*camera.aspect;
-  return Math.min(visW*(innerWidth<820?0.9:0.62), visH*1.1)/4.6;
+  return LOGO_SIZE()*Math.min(visW*(innerWidth<820?0.9:0.62), visH*1.1)/4.6;
 }
 
 // only render while the hero is on screen

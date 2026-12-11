@@ -56,6 +56,7 @@ All the text is in `index.html`. Search for these to find each part:
 `docs/MOTORLOO-website-spec.md` is the original handover. The site follows it exactly, except for these deliberate changes:
 
 - **Removed the Desktop/Mobile preview switch** and its phone-frame overlay. It was a tool for reviewers in the demo; this is the public site.
+- **Smaller hero on desktop:** the MOTORLOO masthead and the spinning logo are 80% of the spec's size on screens 820px and wider. Phones keep the original size. Change `MAST_SIZE` in `js/main.js` and `LOGO_SIZE` in `js/hero3d.js` together.
 - **Reduced motion now stops everything.** The spec promised this, but the scroll-cue drip and the fallback-logo flip still animated.
 - **No more double logo on slow connections.** If three.js took more than 4 seconds to load, the flat fallback logo and the chrome logo both showed. The chrome logo now replaces the fallback when it arrives.
 - **No blank gap in the ticker on wide screens.** The words were repeated only once (about 1,400px), which left an empty strip at the end of each loop on any screen wider than that. They now repeat to fill the screen, at the same speed.
